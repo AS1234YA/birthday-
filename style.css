@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffd6e7, #e6ccff, #ffc2d1);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    text-align: center;
+    color: #7a2454;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 50px 20px;
+}
+
+.title {
+    font-size: 55px;
+    color: #ff1493;
+    animation: glow 2s infinite alternate;
+}
+
+.bestie {
+    margin-top: 15px;
+    font-size: 30px;
+}
+
+.subtitle {
+    margin: 20px auto;
+    font-size: 18px;
+    max-width: 600px;
+}
+
+.cake {
+    font-size: 120px;
+    margin: 30px 0;
+    animation: bounce 2s infinite;
+}
+
+.wish {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ff1493;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px #ff9ecb;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #d90072;
+}
+
+#surprise {
+    margin: 40px auto;
+    padding: 30px;
+    max-width: 700px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(255, 20, 147, 0.2);
+    animation: appear 1s ease;
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 25px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    margin-top: 50px;
+    font-size: 16px;
+}
+
+/* Floating hearts */
+
+.hearts span {
+    position: fixed;
+    bottom: -50px;
+    font-size: 30px;
+    animation: float 10s linear infinite;
+    z-index: 1;
+}
+
+.hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.hearts span:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.hearts span:nth-child(3) {
+    left: 45%;
+    animation-delay: 4s;
+}
+
+.hearts span:nth-child(4) {
+    left: 65%;
+    animation-delay: 1s;
+}
+
+.hearts span:nth-child(5) {
+    left: 80%;
+    animation-delay: 3s;
+}
+
+.hearts span:nth-child(6) {
+    left: 90%;
+    animation-delay: 5s;
+}
+
+/* Animations */
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ff8ac2;
+    }
+
+    to {
+        text-shadow: 0 0 25px #ff1493;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Confetti canvas */
+
+#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 10;
+}
